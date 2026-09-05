@@ -270,13 +270,21 @@ main {{ flex: 1; display: flex; gap: 10px; min-height: 0; flex-wrap: nowrap; }}
   flex: 1; border: 1px solid var(--line); background: var(--panel);
   display: flex; flex-direction: column; min-width: 0;
 }}
+#playbody {{ flex: 1; display: flex; min-height: 0; min-width: 0; }}
 #statusbar {{
   display: flex; gap: 18px; padding: 7px 12px; font-size: 13px;
   color: var(--dim); border-bottom: 1px solid var(--line); flex-wrap: wrap;
 }}
 #statusbar b {{ color: var(--fg); font-weight: normal; }}
 #statusbar .acc {{ color: var(--acc); }}
-#stage {{ flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px; min-height: 0; min-width: 0; overflow: auto; }}
+#controls {{
+  width: 215px; flex-shrink: 0; border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 14px; padding: 12px 8px; overflow-y: auto;
+}}
+#actions {{ display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }}
+.aux {{ display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }}
+#stage {{ flex: 1; display: flex; align-items: center; justify-content: center; padding: 12px; min-height: 0; min-width: 0; overflow: auto; }}
 #gridwrap {{ position: relative; display: flex; }}
 #grid {{
   display: grid; gap: 0; border: 1px solid #33334d;
@@ -285,9 +293,6 @@ main {{ flex: 1; display: flex; gap: 10px; min-height: 0; flex-wrap: nowrap; }}
 .cell {{ aspect-ratio: 1; width: var(--cell, 8px); outline: 1px solid rgba(0,0,0,.28); outline-offset: -1px; }}
 #grid.playable {{ cursor: crosshair; }}
 #grid.playable .cell:hover {{ outline: 2px solid #ffffff; position: relative; z-index: 2; }}
-#controls {{ border-top: 1px solid var(--line); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }}
-#actions {{ display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }}
-.aux {{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }}
 .dpad {{
   display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); gap: 4px;
 }}
@@ -307,7 +312,7 @@ main {{ flex: 1; display: flex; gap: 10px; min-height: 0; flex-wrap: nowrap; }}
 #btn-7 {{ grid-area: 2 / 1; }}
 .btn6chip {{ grid-area: 2 / 2; font-size: 11px; color: var(--warn); display: flex; align-items: center; justify-content: center; text-align: center; white-space: pre-line; }}
 #btn-r {{
-  min-width: 104px; padding: 13px 18px; font-size: 15px;
+  min-width: 132px; padding: 12px 18px; font-size: 15px;
   border: 1px solid #4d3a1a;
 }}
 #btn-r small {{ display: block; font-size: 10px; color: var(--dim); margin-top: 2px; }}
@@ -320,7 +325,7 @@ main {{ flex: 1; display: flex; gap: 10px; min-height: 0; flex-wrap: nowrap; }}
 .btn:hover {{ border-color: var(--acc); color: var(--acc); }}
 .btn.disabled {{ opacity: .3; cursor: not-allowed; }}
 .btn.reset {{ border-color: #4d3a1a; color: var(--warn); }}
-#kbd {{ font-size: 12px; color: var(--dim); margin-top: 9px; }}
+#kbd {{ font-size: 12px; color: var(--dim); margin-top: 4px; text-align: center; line-height: 1.65; width: 100%; }}
 #logpanel {{ border: 1px solid var(--line); background: var(--panel); height: clamp(80px, 15vh, 150px); flex-shrink: 0; overflow-y: auto; padding: 7px 12px; }}
 #logpanel .ln {{ font-size: 13px; white-space: pre-wrap; }}
 #logpanel .ts {{ color: #3d4a5c; }}
@@ -331,6 +336,7 @@ main {{ flex: 1; display: flex; gap: 10px; min-height: 0; flex-wrap: nowrap; }}
 /* ---- media queries must stay LAST: later same-specificity rules win ---- */
 /* compact clusters when the viewport is squeezed (browser zoom shrinks CSS px) */
 @media (max-width: 920px) {{
+  #controls {{ width: 180px; padding: 10px 6px; }}
   .dpad {{ grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 38px); }}
   .dpad .btn {{ width: 38px; height: 38px; font-size: 15px; }}
   .dpad .btn small {{ font-size: 8px; }}
@@ -385,14 +391,16 @@ main {{ flex: 1; display: flex; gap: 10px; min-height: 0; flex-wrap: nowrap; }}
       <span>动作 <b id="s_actions">0</b></span>
       <span>上一步 <b id="s_last">—</b></span>
     </div>
-    <div id="stage">
-      <div id="gridwrap">
-        <div id="grid"></div>
+    <div id="playbody">
+      <div id="controls">
+        <div id="actions"></div>
+        <div id="kbd"></div>
       </div>
-    </div>
-    <div id="controls">
-      <div id="actions"></div>
-      <div id="kbd"></div>
+      <div id="stage">
+        <div id="gridwrap">
+          <div id="grid"></div>
+        </div>
+      </div>
     </div>
   </div>
 </main>
