@@ -31,8 +31,8 @@ That's it. No GPU required for the starter agent.
 
 ```bash
 # 1.  Clone this repo and step in
-git clone https://github.com/arcprize/ARC-AGI-3-Kaggle-Starter.git
-cd ARC-AGI-3-Kaggle-Starter
+git clone https://github.com/phoen1xXu/arc-agi-3-local-dev.git
+cd arc-agi-3-local-dev
 
 # 2.  Drop your Kaggle API token (kaggle.com → Settings → Create New Token)
 #     into the project-local .kaggle/ folder (NOT your home directory)
@@ -203,6 +203,7 @@ Three reasons:
 ├── notebooks/
 │   ├── kernel-metadata.json    Edit once: your Kaggle username
 │   └── submission.ipynb        Auto-generated, never edit by hand
+├── arc_play.py                 Browser console to play the games by hand
 ├── vendor/                     Cloned framework (gitignored)
 ├── .venv/                      Python 3.12 venv (gitignored)
 ├── .kaggle/                    Your project-local Kaggle token (gitignored)
